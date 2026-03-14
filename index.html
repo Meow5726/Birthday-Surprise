@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#ffe6f0;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+.page{
+position:absolute;
+width:90%;
+max-width:900px;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+font-size:65px;
+color:#d1005b;
+}
+
+p{
+font-size:32px;
+}
+
+button{
+padding:18px 35px;
+font-size:24px;
+border:none;
+border-radius:12px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+margin-top:40px;
+}
+
+img{
+width:300px;
+border-radius:20px;
+margin-top:30px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+.heart-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+.popheart{
+position:fixed;
+font-size:35px;
+animation:pop 3s linear forwards;
+}
+
+@keyframes pop{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-400px);opacity:0}
+}
+.photo-container{
+    margin-top: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+}
+.photo-container img{
+    width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,3);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgmusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="heart-bg" id="heartbg"></div>
+
+<div id="page1" class="page">
+<h1>Are you excited for your surprise? 🎁</h1>
+<button onclick="next('page1','page2')">YES</button>
+</div>
+
+<div id="page2" class="page hidden">
+<h1>It's your birthday<br>Riya ke bestie ❤️</h1>
+<button onclick="next('page2','page3')">Click for next surprise</button>
+</div>
+
+<div id="page3" class="page hidden">
+<h1>Lots of love for our birthday boy 💫</h1>
+<div class="photo-container">
+<img src="photo.jpeg">
+</div>
+<button onclick="next('page3','page4')">Let's cut the cake 🎂</button>
+</div>
+
+<div id="page4" class="page hidden">
+<h1 style="font-size:120px">🎂</h1>
+<button onclick="next('page4','page5')">Cut it</button>
+</div>
+
+<div id="page5" class="page hidden">
+<h1>Cake cut ho gya na? 😄</h1>
+<p>Ab Indore aa jao jaldi se…<br>
+Koi wait kar raha hai aapse milne ke liye ❤️</p>
+
+<button onclick="next('page5','page6')">Please click me</button>
+</div>
+
+<div id="page6" class="page hidden">
+<h1>Happy Birthday 💖</h1>
+
+<p>
+May your smile stay bright,<br>
+your path stay blessed,<br>
+and may this year bring you joy.
+</p>
+
+<button onclick="hearts()">❤️</button>
+</div>
+
+<script>
+let musicStarted = false;
+function next(current,next){
+    if(!musicStarted){
+        document.getElementById("bgmusic").play();
+        musicStarted = true;
+    }
+document.getElementById(current).classList.add("hidden");
+document.getElementById(next).classList.remove("hidden");
+}
+
+function hearts(){
+for(let i=0;i<50;i++){
+let heart=document.createElement("div");
+heart.className="popheart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"%";
+heart.style.bottom="0px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},3000);
+}
+}
+
+function createBackgroundHearts(){
+const bg=document.getElementById("heartbg")
+
+for(let i=0;i<40;i++){
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤"
+heart.style.left=Math.random()*100+"%"
+heart.style.fontSize=(Math.random()*30+15)+"px"
+heart.style.animationDuration=(Math.random()*6+6)+"s"
+
+bg.appendChild(heart)
+}
+}
+
+createBackgroundHearts()
+
+</script>
+
+</body>
+</html>
